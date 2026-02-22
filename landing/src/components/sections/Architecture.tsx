@@ -36,7 +36,7 @@ export function Architecture() {
             {/* Central Flow */}
             <div className="relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-8 md:p-12">
               {/* Data Sources */}
-              <div className="flex justify-center gap-4 mb-8">
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-6 sm:mb-8">
                 {sources.map((source, i) => (
                   <motion.div
                     key={i}
@@ -45,8 +45,8 @@ export function Architecture() {
                     transition={{ delay: 0.3 + i * 0.1 }}
                     className="flex flex-col items-center gap-2"
                   >
-                    <div className={`p-3 rounded-lg bg-white/5 border border-white/10`}>
-                      <source.icon className={`w-5 h-5 ${source.color}`} />
+                    <div className={`p-2 sm:p-3 rounded-lg bg-white/5 border border-white/10`}>
+                      <source.icon className={`w-4 h-4 sm:w-5 sm:h-5 ${source.color}`} />
                     </div>
                     <span className="text-xs text-muted-foreground">{source.label}</span>
                   </motion.div>
@@ -64,7 +64,7 @@ export function Architecture() {
               </div>
 
               {/* Main Components Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 {/* Scraper */}
                 <motion.div
                   whileHover={{ scale: 1.02 }}
@@ -123,7 +123,7 @@ export function Architecture() {
               </div>
 
               {/* Server & Query */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {/* Server */}
                 <motion.div
                   whileHover={{ scale: 1.02 }}

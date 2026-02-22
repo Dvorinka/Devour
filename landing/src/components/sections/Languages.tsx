@@ -1,89 +1,114 @@
 import { motion } from "framer-motion"
+import { 
+  Code, 
+  Terminal, 
+  Cpu, 
+  BookOpen, 
+  Atom, 
+  Heart, 
+  Rocket, 
+  Cloud, 
+  Coffee,
+  Leaf,
+  Container
+} from "lucide-react"
 import { GradientText, FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/magicui"
 
 const languages = [
   {
     name: "Go",
     alias: "golang",
-    icon: "🐹",
-    color: "from-cyan-400 to-cyan-600",
+    icon: Cpu,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
     docs: "pkg.go.dev",
   },
   {
     name: "Python",
     alias: "py",
-    icon: "🐍",
-    color: "from-yellow-400 to-green-500",
+    icon: Terminal,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
     docs: "docs.python.org",
   },
   {
     name: "Rust",
     alias: "rust",
-    icon: "🦀",
-    color: "from-orange-400 to-red-500",
+    icon: Code,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
     docs: "docs.rs",
   },
   {
     name: "TypeScript",
     alias: "ts",
-    icon: "📘",
-    color: "from-blue-400 to-blue-600",
+    icon: BookOpen,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
     docs: "typescriptlang.org",
   },
   {
     name: "React",
     alias: "react",
-    icon: "⚛️",
-    color: "from-cyan-400 to-purple-500",
+    icon: Atom,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
     docs: "react.dev",
   },
   {
     name: "Vue",
     alias: "vue",
-    icon: "💚",
-    color: "from-green-400 to-emerald-500",
+    icon: Heart,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
     docs: "vuejs.org",
   },
   {
     name: "Nuxt",
     alias: "nuxt",
-    icon: "💚",
-    color: "from-green-400 to-teal-500",
+    icon: Leaf,
+    color: "text-teal-500",
+    bgColor: "bg-teal-500/10",
     docs: "nuxt.com",
   },
   {
     name: "Docker",
     alias: "docker",
-    icon: "🐳",
-    color: "from-blue-400 to-cyan-500",
+    icon: Container,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
     docs: "docs.docker.com",
   },
   {
     name: "Java",
     alias: "java",
-    icon: "☕",
-    color: "from-red-400 to-orange-500",
+    icon: Coffee,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
     docs: "docs.oracle.com",
   },
   {
     name: "Spring",
     alias: "spring",
-    icon: "🍃",
-    color: "from-green-500 to-green-600",
+    icon: Leaf,
+    color: "text-green-600",
+    bgColor: "bg-green-600/10",
     docs: "docs.spring.io",
   },
   {
     name: "Astro",
     alias: "astro",
-    icon: "🚀",
-    color: "from-purple-400 to-pink-500",
+    icon: Rocket,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
     docs: "docs.astro.build",
   },
   {
     name: "Cloudflare",
     alias: "cf",
-    icon: "☁️",
-    color: "from-orange-400 to-yellow-500",
+    icon: Cloud,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
     docs: "developers.cloudflare.com",
   },
 ]
@@ -111,7 +136,7 @@ export function Languages() {
 
         {/* Languages Grid */}
         <StaggerContainer 
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-4"
           staggerDelay={0.05}
         >
           {languages.map((lang, index) => (
@@ -122,7 +147,9 @@ export function Languages() {
                 className="group relative p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all duration-300 cursor-pointer"
               >
                 {/* Icon */}
-                <div className="text-3xl mb-3">{lang.icon}</div>
+                <div className={`flex items-center justify-center mb-3 p-3 rounded-lg ${lang.bgColor}`}>
+                  <lang.icon className={`w-6 h-6 ${lang.color}`} />
+                </div>
 
                 {/* Name */}
                 <h3 className="font-semibold mb-1 group-hover:text-cyan-400 transition-colors">

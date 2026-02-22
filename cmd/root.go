@@ -61,6 +61,7 @@ func init() {
 	rootCmd.AddCommand(syncCmd)
 	rootCmd.AddCommand(pushCmd)
 	rootCmd.AddCommand(logoCmd)
+	rootCmd.AddCommand(scorecardCmd)
 }
 
 // logoCmd displays the Devour character

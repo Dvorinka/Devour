@@ -359,5 +359,7 @@ func countLOC(path string) int {
 }
 
 func init() {
-	plugins.Register(New())
+	if err := plugins.Register(New()); err != nil {
+		panic(fmt.Sprintf("failed to register go plugin: %v", err))
+	}
 }

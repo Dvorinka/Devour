@@ -25,7 +25,6 @@ type BestPractice struct {
 type PracticesFetcher struct {
 	cache      map[string][]BestPractice
 	cacheMu    sync.RWMutex
-	docsPath   string
 	language   string
 	frameworks []string
 }

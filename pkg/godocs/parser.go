@@ -540,9 +540,7 @@ func (p *Parser) extractVariables(doc *goquery.Document) []*Value {
 
 			text := codeEl.Text()
 			// Parse var declarations
-			if strings.HasPrefix(text, "var ") {
-				text = strings.TrimPrefix(text, "var ")
-			}
+			text = strings.TrimPrefix(text, "var ")
 
 			lines := strings.Split(text, "\n")
 			for _, line := range lines {

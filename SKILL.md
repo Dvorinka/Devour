@@ -38,6 +38,9 @@ and supports both local (stdio) and remote (HTTP) MCP modes.
 | `/devour sync` | Fetch updates from all configured sources |
 | `/devour push <path>` | Push docs to remote MCP server |
 | `/devour sources` | Manage documentation sources |
+| `/devour quality scan [path]` | **NEW** Run code quality analysis |
+| `/devour quality status` | **NEW** Show quality metrics and trends |
+| `/devour quality next` | **NEW** Show next priority issue to fix |
 
 ## Orchestration Logic
 
@@ -388,6 +391,99 @@ sources:
 | `GITHUB_TOKEN` | GitHub auth token | Optional |
 | `DEVOUR_LOG_LEVEL` | Log level (debug, info, warn, error) | `info` |
 | `DEVOUR_PORT` | Server port | `8080` |
+
+## Code Quality Analysis
+
+Devour includes comprehensive code quality analysis with three scorecard formats:
+
+### Scorecard Types
+
+**Compact Scorecard** - Quick overview with 3 circular metrics:
+- Overall score (0-100%)
+- Strict score (conservative metric)
+- Letter grade (A-F)
+
+**Detailed Scorecard** - Comprehensive breakdown featuring:
+- Score breakdown by dimension with progress bars
+- Findings grouped by type with visual charts
+- Severity distribution with percentage circles
+- Project metadata and timestamps
+
+**Original Scorecard** - Balanced view with:
+- Left panel: Project info and main scores
+- Right panel: Dimension metrics in two-column layout
+
+### Quality Commands
+
+```bash
+# Basic quality scan (generates original scorecard)
+devour quality scan
+
+# Generate specific scorecard formats
+devour quality scan --format compact --badge-path compact.png
+devour quality scan --format detailed --badge-path detailed.png
+
+# Dark theme support
+devour quality scan --theme dark --badge-path dark_scorecard.png
+
+# Quality status and trends
+devour quality status
+
+# Show next priority issue
+devour quality next
+
+# Export findings as JSON
+devour quality scan --format json > findings.json
+```
+
+### Quality Metrics
+
+**Dimensions Analyzed:**
+- Complexity - Nested loops, excessive function calls
+- Duplication - Code clones and near-duplicates
+- Security - Vulnerabilities and anti-patterns
+- Test Coverage - Unit test coverage analysis
+- Dead Code - Unused functions, variables, imports
+- Coupling - High coupling between modules
+- Naming - Inconsistent naming conventions
+
+**Severity Levels:**
+- **T1** - Auto-fixable (unused imports, debug logs)
+- **T2** - Quick manual fixes (unused vars, dead exports)
+- **T3** - Requires judgment (near-dupes, single-use abstractions)
+- **T4** - Major refactor needed (god components, mixed concerns)
+
+**Scoring:**
+- **Overall Score** - General code health (0-100%)
+- **Strict Score** - Conservative scoring ignoring quick wins
+- **Grade** - Letter grade based on score ranges (A: 90-100%, B: 70-89%, etc.)
+
+### Multi-Language Support
+
+- **Go** - Full AST analysis with go/parser
+- **Python** - AST analysis with ast module
+- **JavaScript/TypeScript** - ESLint integration
+- **Java** - JavaParser integration
+- **Rust** - Synth integration (planned)
+
+### Integration Examples
+
+```bash
+# CI/CD Pipeline Integration
+devour quality scan --format json --threshold 70
+if [ $? -ne 0 ]; then
+  echo "Quality gate failed - score below threshold"
+  exit 1
+fi
+
+# Generate all scorecard versions for documentation
+devour quality scan --format original --badge-path docs/scorecard.png
+devour quality scan --format compact --badge-path docs/scorecard_compact.png --theme light
+devour quality scan --format detailed --badge-path docs/scorecard_detailed.png --theme dark
+
+# Weekly quality tracking
+devour quality scan --format json > weekly_$(date +%Y%m%d).json
+```
 
 ## Quality Gates
 

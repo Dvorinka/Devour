@@ -76,17 +76,17 @@ const DevourBanner = `
 
 // PrintCharacter prints the full ASCII character
 func PrintCharacter() {
-	fmt.Println(DevourCharacter)
+	fmt.Print(DevourCharacter)
 }
 
 // PrintCharacterSmall prints the smaller character version
 func PrintCharacterSmall() {
-	fmt.Println(DevourCharacterSmall)
+	fmt.Print(DevourCharacterSmall)
 }
 
 // PrintLogo prints just the text logo
 func PrintLogo() {
-	fmt.Println(DevourLogo)
+	fmt.Print(DevourLogo)
 }
 
 // PrintBanner prints the character with version info

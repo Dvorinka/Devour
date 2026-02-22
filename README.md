@@ -72,23 +72,52 @@ devour_data/
 
 ### 📊 Quality Scorecard
 
-![Quality Scorecard](scorecard.png)
+Devour includes a built-in code quality analysis system that generates comprehensive scorecards for your project.
 
-Devour includes a built-in code quality analysis system that generates a comprehensive scorecard for your project.
+#### Three Scorecard Versions
+
+**1. Compact Scorecard** - Quick overview with 3 key metrics
+![Compact Scorecard](examples/scorecard_compact_light.png)
+
+**2. Detailed Scorecard** - Comprehensive breakdown with charts and analytics
+![Detailed Scorecard](examples/scorecard_detailed_light.png)
+
+**3. Original Scorecard** - Classic balanced view
+![Original Scorecard](examples/scorecard_original_light.png)
+
+#### Usage
 
 ```bash
-# Run quality analysis
+# Run quality analysis with default (original) scorecard
 devour quality scan
 
-# Generate a visual scorecard badge
-devour quality scan --badge-path scorecard.png
+# Generate compact scorecard
+devour quality scan --badge-path scorecard_compact.png --format compact
+
+# Generate detailed scorecard  
+devour quality scan --badge-path scorecard_detailed.png --format detailed
+
+# Generate dark theme versions
+devour quality scan --badge-path scorecard_dark.png --theme dark
 ```
 
-**Features:**
-- Multi-language support (Go, Python, JavaScript, etc.)
-- Severity-based scoring (T1-T4 tiers)
-- Technical debt tracking
-- Automated code review integration
+#### Features
+- **Multi-theme support** - Light and dark themes
+- **Three formats** - Compact, detailed, and original layouts
+- **Real scan data** - Analyzes actual code quality issues
+- **Multi-language support** - Go, Python, JavaScript, TypeScript, Java, Rust
+- **Severity-based scoring** - T1 (auto-fixable) to T4 (major refactor)
+- **Technical debt tracking** - Track improvements over time
+- **Comprehensive metrics** - Complexity, duplication, security, coverage, and more
+
+#### Score Metrics
+
+- **Overall Score** - General code health (0-100%)
+- **Strict Score** - Conservative scoring ignoring quick wins
+- **Grade** - Letter grade (A-F) based on overall score
+- **Findings by Type** - Issues grouped by category
+- **Findings by Severity** - Issues grouped by impact level
+- **Dimension Breakdown** - Detailed analysis per quality dimension
 
 ---
 

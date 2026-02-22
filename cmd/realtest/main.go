@@ -110,7 +110,7 @@ func main() {
 		if s != nil {
 			fmt.Printf("  ✓ %s\n", st)
 		} else {
-			fmt.Printf("  ✗ %s (not implemented)\n", st)
+			fmt.Printf("  %s (not implemented)\n", st)
 		}
 	}
 

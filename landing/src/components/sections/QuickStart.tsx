@@ -63,16 +63,16 @@ export function QuickStart() {
 
         {/* Steps */}
         <div className="max-w-4xl mx-auto">
-          <div className="grid gap-6">
+          <div className="grid gap-4 sm:gap-6">
             {steps.map((step, index) => (
               <FadeIn key={index} delay={0.1 + index * 0.1}>
                 <motion.div
                   whileHover={{ scale: 1.01 }}
-                  className="group relative flex flex-col md:flex-row md:items-center gap-4 p-6 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all duration-300"
+                  className="group relative flex flex-col lg:flex-row lg:items-center gap-4 p-4 sm:p-6 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all duration-300"
                 >
                   {/* Step Number */}
-                  <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-500/30">
-                    <span className="text-2xl font-bold text-cyan-400">{step.number}</span>
+                  <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-500/30">
+                    <span className="text-lg sm:text-2xl font-bold text-cyan-400">{step.number}</span>
                   </div>
 
                   {/* Content */}
@@ -85,8 +85,8 @@ export function QuickStart() {
                     </p>
 
                     {/* Command */}
-                    <div className="relative flex items-center gap-2 p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-sm">
-                      <Terminal className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <div className="relative flex items-center gap-2 p-2 sm:p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-xs sm:text-sm">
+                      <Terminal className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400 flex-shrink-0" />
                       <code className="flex-1 text-muted-foreground overflow-x-auto">
                         <span className="text-green-400">$</span> {step.command}
                       </code>
@@ -95,9 +95,9 @@ export function QuickStart() {
                         className="flex-shrink-0 p-1.5 rounded hover:bg-white/10 transition-colors"
                       >
                         {copiedStep === index ? (
-                          <Check className="w-4 h-4 text-green-400" />
+                          <Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-400" />
                         ) : (
-                          <Copy className="w-4 h-4 text-muted-foreground hover:text-foreground" />
+                          <Copy className="w-3 h-3 sm:w-4 sm:h-4 text-muted-foreground hover:text-foreground" />
                         )}
                       </button>
                     </div>
@@ -105,8 +105,8 @@ export function QuickStart() {
 
                   {/* Arrow (except last) */}
                   {index < steps.length - 1 && (
-                    <div className="hidden md:flex absolute -bottom-6 left-1/2 -translate-x-1/2 z-10">
-                      <ArrowRight className="w-4 h-4 text-cyan-500/50 rotate-90" />
+                    <div className="hidden lg:flex absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 z-10">
+                      <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-500/50 rotate-90" />
                     </div>
                   )}
                 </motion.div>
