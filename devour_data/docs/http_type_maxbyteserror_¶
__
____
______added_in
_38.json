@@ -1,0 +1,20 @@
+{
+  "id": "55f8f665d9167a08131444fb",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type MaxBytesError ¶\n  \n    \n      added in\n      go1.19",
+  "content": "# type http.type MaxBytesError ¶\n  \n    \n      added in\n      go1.19\n\n```\ntype MaxBytesError struct {\n\tLimit int64\n}\n```\n\nMaxBytesError is returned by MaxBytesReader when its read limit is exceeded.",
+  "url": "https://pkg.go.dev/http#type MaxBytesError ¶\n  \n    \n      added in\n      go1.19",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type MaxBytesError ¶\n  \n    \n      added in\n      go1.19",
+    "type_kind": "alias",
+    "underlying": "type MaxBytesError struct {\n\tLimit int64\n}"
+  },
+  "hash": "94416e66fca60ad9a19c7189926173f2e83161ce2655ee1ec93a4c4fc979102f",
+  "timestamp": "2026-02-19T12:17:17.237652198+01:00"
+}

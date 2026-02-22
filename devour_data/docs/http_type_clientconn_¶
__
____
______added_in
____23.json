@@ -1,0 +1,20 @@
+{
+  "id": "5864b5986299149a4053361f",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type ClientConn ¶\n  \n    \n      added in\n      go1.26.0",
+  "content": "# type http.type ClientConn ¶\n  \n    \n      added in\n      go1.26.0\n\n```\ntype ClientConn struct {\n\t// contains filtered or unexported fields\n}\n```\n\nA ClientConn is a client connection to an HTTP server.",
+  "url": "https://pkg.go.dev/http#type ClientConn ¶\n  \n    \n      added in\n      go1.26.0",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type ClientConn ¶\n  \n    \n      added in\n      go1.26.0",
+    "type_kind": "alias",
+    "underlying": "type ClientConn struct {\n\t// contains filtered or unexported fields\n}"
+  },
+  "hash": "1cca1d5c18337cbf31843d1aad74bf757c9ea8b75bce1bea430805978a69a7e4",
+  "timestamp": "2026-02-19T12:17:17.237581315+01:00"
+}

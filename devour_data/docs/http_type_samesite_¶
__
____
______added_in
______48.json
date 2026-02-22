@@ -1,0 +1,20 @@
+{
+  "id": "6e17e053f41676cfb2e05afe",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type SameSite ¶\n  \n    \n      added in\n      go1.11",
+  "content": "# type http.type SameSite ¶\n  \n    \n      added in\n      go1.11\n\n```\ntype SameSite int\n```\n\nSameSite allows a server to define a cookie attribute making it impossible for\nthe browser to send this cookie along with cross-site requests. The main\ngoal is to mitigate the risk of cross-origin information leakage, and provide\nsome protection against cross-site request forgery attacks.",
+  "url": "https://pkg.go.dev/http#type SameSite ¶\n  \n    \n      added in\n      go1.11",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type SameSite ¶\n  \n    \n      added in\n      go1.11",
+    "type_kind": "alias",
+    "underlying": "type SameSite int"
+  },
+  "hash": "67cb7e2fd7645491b24244e3b2ac8ccc0e6f08e35f63b6144cc73bf78008940c",
+  "timestamp": "2026-02-19T12:17:17.237724984+01:00"
+}

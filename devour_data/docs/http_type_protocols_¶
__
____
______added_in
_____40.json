@@ -1,0 +1,20 @@
+{
+  "id": "6e0bf7294be633d4de71ad64",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type Protocols ¶\n  \n    \n      added in\n      go1.24.0",
+  "content": "# type http.type Protocols ¶\n  \n    \n      added in\n      go1.24.0\n\n```\ntype Protocols struct {\n\t// contains filtered or unexported fields\n}\n```\n\nProtocols is a set of HTTP protocols.\nThe zero value is an empty set of protocols.",
+  "url": "https://pkg.go.dev/http#type Protocols ¶\n  \n    \n      added in\n      go1.24.0",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type Protocols ¶\n  \n    \n      added in\n      go1.24.0",
+    "type_kind": "alias",
+    "underlying": "type Protocols struct {\n\t// contains filtered or unexported fields\n}"
+  },
+  "hash": "76c7a0bb2c138508d8ab135980a0936c5a7e133840690bd58aef0d1f149ef99c",
+  "timestamp": "2026-02-19T12:17:17.237659511+01:00"
+}

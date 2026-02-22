@@ -1,0 +1,20 @@
+{
+  "id": "7aee1cac85f3d68e65fbf34a",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type PushOptions ¶\n  \n    \n      added in\n      go1.8",
+  "content": "# type http.type PushOptions ¶\n  \n    \n      added in\n      go1.8\n\n```\ntype PushOptions struct {\n\t// Method specifies the HTTP method for the promised request.\n\t// If set, it must be \"GET\" or \"HEAD\". Empty means \"GET\".\n\tMethod string\n\n\t// Header specifies additional promised request headers. This cannot\n\t// include HTTP/2 pseudo header fields like \":path\" and \":scheme\",\n\t// which will be added automatically.\n\tHeader Header\n}\n```\n\nPushOptions describes options for [Pusher.Push].",
+  "url": "https://pkg.go.dev/http#type PushOptions ¶\n  \n    \n      added in\n      go1.8",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type PushOptions ¶\n  \n    \n      added in\n      go1.8",
+    "type_kind": "alias",
+    "underlying": "type PushOptions struct {\n\t// Method specifies the HTTP method for the promised request.\n\t// If set, it must be \"GET\" or \"HEAD\". Empty means \"GET\".\n\tMethod string\n\n\t// Header specifies additional promised request headers. This cannot\n\t// include HTTP/2 pseudo header fields like \":path\" and \":scheme\",\n\t// which will be added automatically.\n\tHeader Header\n}"
+  },
+  "hash": "3501648577d9e7e96689a73221fe9e0eda05345a0c938c3a35c3870682288759",
+  "timestamp": "2026-02-19T12:17:17.237663549+01:00"
+}

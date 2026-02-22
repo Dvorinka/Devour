@@ -1,0 +1,20 @@
+{
+  "id": "344cbf96ab225524d7377423",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type ConnState ¶\n  \n    \n      added in\n      go1.3",
+  "content": "# type http.type ConnState ¶\n  \n    \n      added in\n      go1.3\n\n```\ntype ConnState int\n```\n\nA ConnState represents the state of a client connection to a server.\nIt's used by the optional [Server.ConnState] hook.",
+  "url": "https://pkg.go.dev/http#type ConnState ¶\n  \n    \n      added in\n      go1.3",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type ConnState ¶\n  \n    \n      added in\n      go1.3",
+    "type_kind": "alias",
+    "underlying": "type ConnState int"
+  },
+  "hash": "3e4d16aa1552a5a8218fc2a5460a199ef92fb68a33366e395debafc4393d9760",
+  "timestamp": "2026-02-19T12:17:17.237593517+01:00"
+}

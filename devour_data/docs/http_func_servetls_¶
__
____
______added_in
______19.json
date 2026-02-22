@@ -1,0 +1,18 @@
+{
+  "id": "c0758d9ea0206e46e9c59133",
+  "source": "http",
+  "type": "go-function",
+  "title": "http.func ServeTLS ¶\n  \n    \n      added in\n      go1.9",
+  "content": "# http.func ServeTLS ¶\n  \n    \n      added in\n      go1.9\n\n```\nfunc ServeTLS(l net.Listener, handler Handler, certFile, keyFile string) error\n```\n\nServeTLS accepts incoming HTTPS connections on the listener l,\ncreating a new service goroutine for each. The service goroutines\nread requests and then call handler to reply to them.",
+  "url": "https://pkg.go.dev/http#func ServeTLS ¶\n  \n    \n      added in\n      go1.9",
+  "metadata": {
+    "examples": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "function",
+    "package": "http",
+    "signature": "func ServeTLS(l net.Listener, handler Handler, certFile, keyFile string) error",
+    "symbol": "func ServeTLS ¶\n  \n    \n      added in\n      go1.9"
+  },
+  "hash": "fe741ce59ba9dac06b0723d1f3a5584ee686272d65a619e9b17f9367511aa8b4",
+  "timestamp": "2026-02-19T12:17:17.237542552+01:00"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "38c151d7359d6452a710d8b8",
+  "source": "http",
+  "type": "go-function",
+  "title": "http.func ParseTime ¶\n  \n    \n      added in\n      go1.1",
+  "content": "# http.func ParseTime ¶\n  \n    \n      added in\n      go1.1\n\n```\nfunc ParseTime(text string) (t time.Time, err error)\n```\n\nParseTime parses a time header (such as the Date: header),\ntrying each of the three formats allowed by HTTP/1.1:\nTimeFormat, time.RFC850, and time.ANSIC.",
+  "url": "https://pkg.go.dev/http#func ParseTime ¶\n  \n    \n      added in\n      go1.1",
+  "metadata": {
+    "examples": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "function",
+    "package": "http",
+    "signature": "func ParseTime(text string) (t time.Time, err error)",
+    "symbol": "func ParseTime ¶\n  \n    \n      added in\n      go1.1"
+  },
+  "hash": "2ab78361d8224d68e3b0efeb5f52abf07ef22a863459b2828a59ddabe4cb250e",
+  "timestamp": "2026-02-19T12:17:17.237508698+01:00"
+}

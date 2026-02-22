@@ -1,0 +1,20 @@
+{
+  "id": "1158081e3dc0c20e6046a232",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type ProtocolError\n            deprecated",
+  "content": "# type http.type ProtocolError\n            deprecated\n\n```\ntype ProtocolError struct {\n\tErrorString string\n}\n```\n\nProtocolError represents an HTTP protocol error.",
+  "url": "https://pkg.go.dev/http#type ProtocolError\n            deprecated",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type ProtocolError\n            deprecated",
+    "type_kind": "alias",
+    "underlying": "type ProtocolError struct {\n\tErrorString string\n}"
+  },
+  "hash": "7f2472f84d40a62bdc48ea8aeaf1fa42f9ab98e6d5a24b01b3408c9028d66eee",
+  "timestamp": "2026-02-19T12:17:17.237655774+01:00"
+}

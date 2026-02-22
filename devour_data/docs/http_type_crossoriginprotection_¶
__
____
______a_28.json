@@ -1,0 +1,20 @@
+{
+  "id": "6ddb919fe5b492f377978d01",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type CrossOriginProtection ¶\n  \n    \n      added in\n      go1.25.0",
+  "content": "# type http.type CrossOriginProtection ¶\n  \n    \n      added in\n      go1.25.0\n\n```\ntype CrossOriginProtection struct {\n\t// contains filtered or unexported fields\n}\n```\n\nCrossOriginProtection implements protections against Cross-Site Request\nForgery (CSRF) by rejecting non-safe cross-origin browser requests.",
+  "url": "https://pkg.go.dev/http#type CrossOriginProtection ¶\n  \n    \n      added in\n      go1.25.0",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type CrossOriginProtection ¶\n  \n    \n      added in\n      go1.25.0",
+    "type_kind": "alias",
+    "underlying": "type CrossOriginProtection struct {\n\t// contains filtered or unexported fields\n}"
+  },
+  "hash": "6b5d174f63b34be6d3a0f2e2c848f963aed1d30dbed6a89e38a462b966ad21b7",
+  "timestamp": "2026-02-19T12:17:17.237605931+01:00"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "15ade505ab0ce3be03d304ba",
+  "source": "http",
+  "type": "go-function",
+  "title": "http.func ServeFileFS ¶\n  \n    \n      added in\n      go1.22.0",
+  "content": "# http.func ServeFileFS ¶\n  \n    \n      added in\n      go1.22.0\n\n```\nfunc ServeFileFS(w ResponseWriter, r *Request, fsys fs.FS, name string)\n```\n\nServeFileFS replies to the request with the contents\nof the named file or directory from the file system fsys.\nThe files provided by fsys must implement io.Seeker.",
+  "url": "https://pkg.go.dev/http#func ServeFileFS ¶\n  \n    \n      added in\n      go1.22.0",
+  "metadata": {
+    "examples": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "function",
+    "package": "http",
+    "signature": "func ServeFileFS(w ResponseWriter, r *Request, fsys fs.FS, name string)",
+    "symbol": "func ServeFileFS ¶\n  \n    \n      added in\n      go1.22.0"
+  },
+  "hash": "132424d7d51be2451a20fcd4c861a263431d4a6a4dc8971ce42eb5319024a780",
+  "timestamp": "2026-02-19T12:17:17.237537983+01:00"
+}

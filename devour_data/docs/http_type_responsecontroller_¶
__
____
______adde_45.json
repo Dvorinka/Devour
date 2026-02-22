@@ -1,0 +1,20 @@
+{
+  "id": "bb46edb5d76b53fb20982084",
+  "source": "http",
+  "type": "go-type",
+  "title": "http.type ResponseController ¶\n  \n    \n      added in\n      go1.20",
+  "content": "# type http.type ResponseController ¶\n  \n    \n      added in\n      go1.20\n\n```\ntype ResponseController struct {\n\t// contains filtered or unexported fields\n}\n```\n\nA ResponseController is used by an HTTP handler to control the response.",
+  "url": "https://pkg.go.dev/http#type ResponseController ¶\n  \n    \n      added in\n      go1.20",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/net/http",
+    "kind": "type",
+    "method_count": 0,
+    "package": "http",
+    "symbol": "type ResponseController ¶\n  \n    \n      added in\n      go1.20",
+    "type_kind": "alias",
+    "underlying": "type ResponseController struct {\n\t// contains filtered or unexported fields\n}"
+  },
+  "hash": "36e2020f81ee2d06574acfddd1cd69f53aeb77e53332f65f2c0b31fe5eb7cef0",
+  "timestamp": "2026-02-19T12:17:17.237708223+01:00"
+}
