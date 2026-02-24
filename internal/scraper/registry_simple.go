@@ -28,7 +28,7 @@ func (r *ScraperRegistry) Register(sourceType SourceType, constructor ScraperCon
 // Create creates a scraper instance
 func (r *ScraperRegistry) Create(sourceType SourceType, config *Config) Scraper {
 	if constructor, exists := r.constructors[sourceType]; exists {
-		return constructor(config)
+		return wrapScraper(constructor(config))
 	}
 	return nil
 }

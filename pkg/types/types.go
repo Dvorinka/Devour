@@ -38,15 +38,18 @@ type SearchResult struct {
 
 // Source represents a documentation source.
 type Source struct {
-	Name     string   `yaml:"name"`
-	Type     string   `yaml:"type"`
-	URL      string   `yaml:"url,omitempty"`
-	Repo     string   `yaml:"repo,omitempty"`
-	Branch   string   `yaml:"branch,omitempty"`
-	Path     string   `yaml:"path,omitempty"`
-	Include  []string `yaml:"include,omitempty"`
-	Exclude  []string `yaml:"exclude,omitempty"`
-	Schedule string   `yaml:"schedule,omitempty"`
+	Name        string   `yaml:"name"`
+	Type        string   `yaml:"type"`
+	URL         string   `yaml:"url,omitempty"`
+	Query       string   `yaml:"query,omitempty"`
+	ResultLimit int      `yaml:"result_limit,omitempty"`
+	Domains     []string `yaml:"domains,omitempty"`
+	Repo        string   `yaml:"repo,omitempty"`
+	Branch      string   `yaml:"branch,omitempty"`
+	Path        string   `yaml:"path,omitempty"`
+	Include     []string `yaml:"include,omitempty"`
+	Exclude     []string `yaml:"exclude,omitempty"`
+	Schedule    string   `yaml:"schedule,omitempty"`
 }
 
 // Status represents index status.

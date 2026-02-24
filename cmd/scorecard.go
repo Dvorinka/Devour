@@ -37,7 +37,6 @@ Examples:
 }
 
 func init() {
-	rootCmd.AddCommand(scorecardCmd)
 	scorecardCmd.Flags().BoolVar(&scorecardCompact, "compact", false, "Generate compact banner only")
 	scorecardCmd.Flags().BoolVar(&scorecardDetailed, "detailed", false, "Generate detailed banner only")
 	scorecardCmd.Flags().StringVarP(&scorecardOutput, "output", "o", "lighthouse_scorecard", "Output filename prefix")

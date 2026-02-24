@@ -1,0 +1,7 @@
+version: 1
+display_name: Devour Docs Ops
+short_description: Route and execute Devour docs/query/ask/sync workflows.
+default_prompt: |
+  Use Devour commands to fetch official docs, maintain a local docs index,
+  answer questions against docs, sync sources, run quality triage, and report
+  exact commands/results with file outputs.

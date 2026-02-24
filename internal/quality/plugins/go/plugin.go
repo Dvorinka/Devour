@@ -42,7 +42,6 @@ func (p *GoPlugin) DefaultSrcDir() string {
 
 func (p *GoPlugin) CreateDetectors(finder quality.FileFinder) []quality.Detector {
 	return []quality.Detector{
-		analyzers.NewDeadCodeDetector(finder),
 		analyzers.NewEnhancedDeadCodeDetector(finder),
 		analyzers.NewUnusedImportDetector(finder),
 		analyzers.NewCycleDetector(finder),

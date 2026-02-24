@@ -1,3 +1,5 @@
+//go:build ignore
+
 package main
 
 import (
@@ -5,7 +7,6 @@ import (
 	"time"
 
 	"github.com/yourorg/devour/internal/quality"
-	"github.com/yourorg/devour/internal/quality/scorecard"
 )
 
 func main() {
@@ -80,14 +81,14 @@ func main() {
 		},
 		LastScan: time.Now(),
 		Scorecard: &quality.Scorecard{
-			TotalScore:           72,
-			StrictScore:          68,
+			TotalScore:  72,
+			StrictScore: 68,
 			FindingsByType: map[string]int{
-				"complexity":     1,
-				"naming":         1,
-				"duplication":    1,
-				"security":       1,
-				"unused_import":  1,
+				"complexity":    1,
+				"naming":        1,
+				"duplication":   1,
+				"security":      1,
+				"unused_import": 1,
 			},
 			FindingsByTier: map[quality.Severity]int{
 				quality.SeverityT1: 1,

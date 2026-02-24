@@ -9,7 +9,7 @@ const links = {
     { label: "Architecture", href: "#architecture" },
   ],
   resources: [
-    { label: "Documentation", href: "#" },
+    { label: "Documentation", href: "/documentation" },
     { label: "API Reference", href: "#" },
     { label: "Examples", href: "#" },
     { label: "Changelog", href: "#" },

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/yourorg/devour/internal/scraper"
+	_ "github.com/yourorg/devour/internal/scraper/external"
 )
 
 func main() {
@@ -90,6 +91,7 @@ func main() {
 		scraper.SourceTypeGitHub,
 		scraper.SourceTypeOpenAPI,
 		scraper.SourceTypeLocal,
+		scraper.SourceTypeLocalSearch,
 		scraper.SourceTypeGoDocs,
 		scraper.SourceTypeRustDocs,
 		scraper.SourceTypePythonDocs,

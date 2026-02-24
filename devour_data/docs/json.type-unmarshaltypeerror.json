@@ -1,0 +1,20 @@
+{
+  "id": "f53562f83c3ee3d0099aa41e",
+  "source": "go:encoding/json",
+  "type": "go-type",
+  "title": "json.type UnmarshalTypeError",
+  "content": "# type json.type UnmarshalTypeError ¶\n\n```\ntype UnmarshalTypeError struct {\n\tValue  string       // description of JSON value - \"bool\", \"array\", \"number -5\"\n\tType   reflect.Type // type of Go value it could not be assigned to\n\tOffset int64        // error occurred after reading Offset bytes\n\tStruct string       // name of the struct type containing the field\n\tField  string       // the full path from root node to the field, include embedded struct\n}\n```\n\nAn UnmarshalTypeError describes a JSON value that was\nnot appropriate for a value of a specific Go type.",
+  "url": "https://pkg.go.dev/encoding/json#type UnmarshalTypeError ¶",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/encoding/json",
+    "kind": "type",
+    "method_count": 0,
+    "package": "json",
+    "symbol": "type UnmarshalTypeError ¶",
+    "type_kind": "alias",
+    "underlying": "type UnmarshalTypeError struct {\n\tValue  string       // description of JSON value - \"bool\", \"array\", \"number -5\"\n\tType   reflect.Type // type of Go value it could not be assigned to\n\tOffset int64        // error occurred after reading Offset bytes\n\tStruct string       // name of the struct type containing the field\n\tField  string       // the full path from root node to the field, include embedded struct\n}"
+  },
+  "hash": "b6b28157907d1cb62800ff4e17161a4ef7b6a3c4123cc6fe2e730d7b68e59e52",
+  "timestamp": "2026-02-23T11:22:10.080680101+01:00"
+}

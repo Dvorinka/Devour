@@ -240,6 +240,10 @@ func (d *DebugLogDetector) analyzeFile(path string) []quality.Finding {
 	if err != nil {
 		return nil
 	}
+	normPath := filepath.ToSlash(path)
+	if strings.Contains(normPath, "internal/ui/") || strings.Contains(normPath, "examples/") {
+		return nil
+	}
 
 	debugPatterns := []string{
 		"log.Print",
@@ -267,7 +271,7 @@ func (d *DebugLogDetector) analyzeFile(path string) []quality.Finding {
 
 		for _, pattern := range debugPatterns {
 			if callStr == pattern || strings.HasPrefix(callStr, pattern) {
-				if strings.Contains(path, "_test.go") {
+				if strings.HasSuffix(normPath, "_test.go") || strings.HasPrefix(normPath, "cmd/") || strings.Contains(normPath, "/cmd/") {
 					return true
 				}
 
@@ -291,7 +295,7 @@ func (d *DebugLogDetector) analyzeFile(path string) []quality.Finding {
 			}
 		}
 
-		if strings.Contains(path, "/cmd/") {
+		if strings.HasPrefix(normPath, "cmd/") || strings.Contains(normPath, "/cmd/") {
 			return true
 		}
 

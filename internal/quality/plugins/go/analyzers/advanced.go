@@ -58,7 +58,10 @@ func (d *SingleUseDetector) Detect(ctx context.Context, path string, config *qua
 
 			switch obj := obj.(type) {
 			case *types.Func:
-				key := obj.Pkg().Path() + "." + obj.Name()
+				key, ok := functionKey(obj)
+				if !ok {
+					continue
+				}
 				callCounts[key]++
 			case *types.TypeName:
 				if obj.Pkg() != nil {
@@ -75,17 +78,18 @@ func (d *SingleUseDetector) Detect(ctx context.Context, path string, config *qua
 
 			switch obj := obj.(type) {
 			case *types.Func:
-				if obj.Pkg() != nil {
-					key := obj.Pkg().Path() + "." + obj.Name()
-					pos := pkg.Fset.Position(obj.Pos())
-					funcDefs[key] = FuncDef{
-						Name:      obj.Name(),
-						File:      pos.Filename,
-						Line:      pos.Line,
-						Package:   obj.Pkg().Path(),
-						Exported:  obj.Exported(),
-						Signature: obj.Type().String(),
-					}
+				key, ok := functionKey(obj)
+				if !ok {
+					continue
+				}
+				pos := pkg.Fset.Position(obj.Pos())
+				funcDefs[key] = FuncDef{
+					Name:      obj.Name(),
+					File:      pos.Filename,
+					Line:      pos.Line,
+					Package:   obj.Pkg().Path(),
+					Exported:  obj.Exported(),
+					Signature: obj.Type().String(),
 				}
 			case *types.TypeName:
 				if obj.Pkg() != nil {
@@ -109,6 +113,9 @@ func (d *SingleUseDetector) Detect(ctx context.Context, path string, config *qua
 	var findings []quality.Finding
 
 	for key, def := range funcDefs {
+		if def.Exported || isLikelyEntrypointFile(def.File) {
+			continue
+		}
 		if strings.HasSuffix(def.Name, "Test") || strings.HasPrefix(def.Name, "Test") {
 			continue
 		}
@@ -143,7 +150,16 @@ func (d *SingleUseDetector) Detect(ctx context.Context, path string, config *qua
 	}
 
 	for key, def := range typeDefs {
+		if def.Exported || isLikelyEntrypointFile(def.File) {
+			continue
+		}
 		if strings.HasSuffix(def.Name, "Error") || strings.HasSuffix(def.Name, "Options") {
+			continue
+		}
+		if strings.HasSuffix(def.Name, "Config") || strings.HasSuffix(def.Name, "Params") {
+			continue
+		}
+		if !strings.Contains(def.Underlying, "struct") && !strings.Contains(def.Underlying, "interface") {
 			continue
 		}
 
@@ -240,6 +256,22 @@ func (d *SingleUseDetector) getFuncLOC(file string, startLine int) (int, error) 
 	})
 
 	return loc, nil
+}
+
+func functionKey(fn *types.Func) (string, bool) {
+	if fn == nil || fn.Pkg() == nil {
+		return "", false
+	}
+	sig, ok := fn.Type().(*types.Signature)
+	if ok && sig.Recv() != nil {
+		return "", false
+	}
+	return fn.Pkg().Path() + "." + fn.Name(), true
+}
+
+func isLikelyEntrypointFile(path string) bool {
+	p := filepath.ToSlash(path)
+	return strings.HasPrefix(p, "cmd/") || strings.Contains(p, "/cmd/") || strings.HasSuffix(p, "/main.go") || strings.HasSuffix(p, "_test.go")
 }
 
 type FuncDef struct {
@@ -471,33 +503,36 @@ func (d *EnhancedDeadCodeDetector) Detect(ctx context.Context, path string, conf
 			switch o := obj.(type) {
 			case *types.Func:
 				defs[key] = ObjInfo{
-					Name:      obj.Name(),
-					Type:      "function",
-					File:      pos.Filename,
-					Line:      pos.Line,
-					Package:   obj.Pkg().Path(),
-					Exported:  obj.Exported(),
-					Signature: o.Type().String(),
+					Name:        obj.Name(),
+					Type:        "function",
+					File:        pos.Filename,
+					Line:        pos.Line,
+					Package:     obj.Pkg().Path(),
+					PackageName: pkg.Name,
+					Exported:    obj.Exported(),
+					Signature:   o.Type().String(),
 				}
 			case *types.TypeName:
 				defs[key] = ObjInfo{
-					Name:       obj.Name(),
-					Type:       "type",
-					File:       pos.Filename,
-					Line:       pos.Line,
-					Package:    obj.Pkg().Path(),
-					Exported:   obj.Exported(),
-					Underlying: o.Type().Underlying().String(),
+					Name:        obj.Name(),
+					Type:        "type",
+					File:        pos.Filename,
+					Line:        pos.Line,
+					Package:     obj.Pkg().Path(),
+					PackageName: pkg.Name,
+					Exported:    obj.Exported(),
+					Underlying:  o.Type().Underlying().String(),
 				}
 			case *types.Var:
-				if obj.Exported() {
+				if obj.Exported() && !o.IsField() {
 					defs[key] = ObjInfo{
-						Name:     obj.Name(),
-						Type:     "variable",
-						File:     pos.Filename,
-						Line:     pos.Line,
-						Package:  obj.Pkg().Path(),
-						Exported: obj.Exported(),
+						Name:        obj.Name(),
+						Type:        "variable",
+						File:        pos.Filename,
+						Line:        pos.Line,
+						Package:     obj.Pkg().Path(),
+						PackageName: pkg.Name,
+						Exported:    obj.Exported(),
 					}
 				}
 			}
@@ -521,8 +556,20 @@ func (d *EnhancedDeadCodeDetector) Detect(ctx context.Context, path string, conf
 		if entryPoints[key] {
 			continue
 		}
+		if !strings.Contains(def.Package, "/internal/") || def.PackageName == "main" {
+			continue
+		}
+		if isLikelyEntrypointFile(def.File) {
+			continue
+		}
 
 		if strings.HasPrefix(def.Name, "Test") || strings.HasPrefix(def.Name, "Benchmark") || strings.HasPrefix(def.Name, "Fuzz") {
+			continue
+		}
+		if def.Type == "function" && strings.HasPrefix(def.Name, "New") {
+			continue
+		}
+		if def.Type == "type" && (strings.HasSuffix(def.Name, "Config") || strings.HasSuffix(def.Name, "Options")) {
 			continue
 		}
 
@@ -573,12 +620,13 @@ func (d *EnhancedDeadCodeDetector) Detect(ctx context.Context, path string, conf
 }
 
 type ObjInfo struct {
-	Name       string
-	Type       string
-	File       string
-	Line       int
-	Package    string
-	Exported   bool
-	Signature  string
-	Underlying string
+	Name        string
+	Type        string
+	File        string
+	Line        int
+	Package     string
+	PackageName string
+	Exported    bool
+	Signature   string
+	Underlying  string
 }

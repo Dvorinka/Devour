@@ -24,7 +24,6 @@ This command will:
 }
 
 func init() {
-	rootCmd.AddCommand(demoCmd)
 }
 
 func runDemo(cmd *cobra.Command, args []string) error {

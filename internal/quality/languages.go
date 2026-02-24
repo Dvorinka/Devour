@@ -104,7 +104,7 @@ func (f *DefaultFileFinder) FindFiles(path string, language string) ([]string, e
 		if info.IsDir() {
 			// Skip hidden directories and common exclude dirs
 			base := filepath.Base(filePath)
-			if strings.HasPrefix(base, ".") || base == "node_modules" || base == "vendor" {
+			if filePath != path && (strings.HasPrefix(base, ".") || base == "node_modules" || base == "vendor") {
 				return filepath.SkipDir
 			}
 			return nil

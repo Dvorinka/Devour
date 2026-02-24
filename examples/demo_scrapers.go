@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/yourorg/devour/internal/scraper"
+	_ "github.com/yourorg/devour/internal/scraper/external"
 	"github.com/yourorg/devour/pkg/godocs"
 	"github.com/yourorg/devour/pkg/javadocs"
 	"github.com/yourorg/devour/pkg/nuxtdocs"

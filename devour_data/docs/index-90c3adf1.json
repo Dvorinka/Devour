@@ -1,0 +1,17 @@
+{
+  "id": "90c3adf1d6ccae634e5c73a3",
+  "source": "solid:signals",
+  "type": "github-document",
+  "title": "index",
+  "content": "---\ntitle: Solid Meta Docs\nnav_title: Overview\ntitleTemplate: \":title\"\nmainNavExclude: true\nuse_cases: \u003e-\n  managing head tags, seo optimization, document metadata, dynamic meta tags,\n  ssr meta management\ntags:\n  - meta\n  - head\n  - seo\n  - ssr\n  - overview\nversion: '1.0'\ndescription: \u003e-\n  Solid Meta provides asynchronous SSR-ready document head management. Define\n  meta tags at any component level for flexible SEO and metadata control.\n---\n\n# Overview\n\nSolid Meta offers asynchronous SSR-ready Document Head management for Solid Applications, based on [React Head](https://github.com/tizmagik/react-head)\n\nWith Solid Meta, you can define `document.head` tags at any level of your component hierarchy.\nThis helps you to manage tags conveniently, especially when contextual information for specific tags are buried deep within your component hierarchy.\n\nThis library has no dependencies and is designed to seamlessly integrate with asynchronous rendering.",
+  "url": "https://github.com/solidjs/solid-docs/blob/HEAD/src/routes/solid-meta/index.mdx",
+  "metadata": {
+    "path": "src/routes/solid-meta/index.mdx",
+    "repo": "solidjs/solid-docs",
+    "repo_url": "https://github.com/solidjs/solid-docs.git",
+    "size": 960,
+    "source_type": "github"
+  },
+  "hash": "f38b2db99b3cd10761f8a0fc2f1884eb501109dc017ebe7e0cc59203da39aa78",
+  "timestamp": "2026-02-23T11:43:00.19112663+01:00"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "5f5d9a9a2821de9e2fd351a4",
+  "source": "go:parse",
+  "type": "go-type",
+  "title": "parse.type PipeNode",
+  "content": "# type parse.type PipeNode ¶\n\n```\ntype PipeNode struct {\n\tNodeType\n\tPos\n\n\tLine     int             // The line number in the input. Deprecated: Kept for compatibility.\n\tIsAssign bool            // The variables are being assigned, not declared.\n\tDecl     []*VariableNode // Variables in lexical order.\n\tCmds     []*CommandNode  // The commands in lexical order.\n\t// contains filtered or unexported fields\n}\n```\n\nPipeNode holds a pipeline with optional declaration",
+  "url": "https://pkg.go.dev/parse#type PipeNode ¶",
+  "metadata": {
+    "fields": "null",
+    "import_path": "Standard library/text/template/parse",
+    "kind": "type",
+    "method_count": 0,
+    "package": "parse",
+    "symbol": "type PipeNode ¶",
+    "type_kind": "alias",
+    "underlying": "type PipeNode struct {\n\tNodeType\n\tPos\n\n\tLine     int             // The line number in the input. Deprecated: Kept for compatibility.\n\tIsAssign bool            // The variables are being assigned, not declared.\n\tDecl     []*VariableNode // Variables in lexical order.\n\tCmds     []*CommandNode  // The commands in lexical order.\n\t// contains filtered or unexported fields\n}"
+  },
+  "hash": "69094e568f579807c2de0f8092e05d38a1a5a64e3f1ada94a7a12b3b231e2916",
+  "timestamp": "2026-02-23T11:22:10.617614077+01:00"
+}

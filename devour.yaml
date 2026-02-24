@@ -40,8 +40,19 @@ scheduler:
 # Server settings
 server:
   mode: local
+  transport: stdio
   port: 8080
   host: localhost
+
+indexing:
+  enabled: true
+  auto_reindex: true
+  snippet_length: 220
+  max_docs: 10000
+
+verification:
+  enabled: true
+  timeout: 90s
 
 # Sources (add your own)
 sources: []
