@@ -204,7 +204,7 @@ func Load(explicitPath string) (*Config, error) {
 
 	path, err := findConfigPath(explicitPath)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("resolve config path: %w", err)
 	}
 	if path == "" {
 		cfg.ApplyDefaults()
@@ -328,7 +328,7 @@ func findConfigPath(explicitPath string) (string, error) {
 	if strings.TrimSpace(explicitPath) != "" {
 		p, err := filepath.Abs(explicitPath)
 		if err != nil {
-			return "", err
+			return "", fmt.Errorf("resolve absolute config path %q: %w", explicitPath, err)
 		}
 		if _, err := os.Stat(p); err != nil {
 			return "", fmt.Errorf("config file not found: %s", explicitPath)
@@ -361,7 +361,7 @@ func (c *Config) EnsureStorageDirs() error {
 			continue
 		}
 		if err := os.MkdirAll(dir, 0o755); err != nil {
-			return err
+			return fmt.Errorf("create storage directory %q: %w", dir, err)
 		}
 	}
 	return nil

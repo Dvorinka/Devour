@@ -49,7 +49,7 @@ func runPush(cmd *cobra.Command, args []string) error {
 
 	cfg, err := loadAppConfig()
 	if err != nil {
-		return err
+		return fmt.Errorf("load app config for push command: %w", err)
 	}
 
 	server := strings.TrimSpace(pushServer)

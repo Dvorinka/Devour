@@ -37,7 +37,7 @@ func (d *TestCoverageDetector) Detect(ctx context.Context, path string, config *
 
 	_, err := exec.LookPath("go")
 	if err != nil {
-		return nil, nil
+		return nil, fmt.Errorf("go toolchain is not available: %w", err)
 	}
 
 	if _, err := os.Stat(coverFile); os.IsNotExist(err) {
@@ -48,13 +48,13 @@ func (d *TestCoverageDetector) Detect(ctx context.Context, path string, config *
 		}
 
 		if _, err := os.Stat(coverFile); os.IsNotExist(err) {
-			return nil, nil
+			return nil, fmt.Errorf("coverage profile was not generated at %q", coverFile)
 		}
 	}
 
 	coverage, err := d.parseCoverageFile(coverFile)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("parse coverage profile %q: %w", coverFile, err)
 	}
 
 	var findings []quality.Finding
@@ -210,7 +210,7 @@ func (d *UntestedFuncDetector) Detect(ctx context.Context, path string, config *
 	coverFile := filepath.Join(path, "coverage.out")
 	data, err := os.ReadFile(coverFile)
 	if err != nil {
-		return nil, nil
+		return nil, fmt.Errorf("read coverage profile %q: %w", coverFile, err)
 	}
 
 	uncoveredFuncs := make(map[string][]UncoveredFunc)

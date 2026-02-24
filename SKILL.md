@@ -33,7 +33,8 @@ Use this skill when a task is explicitly about Devour CLI operations or troubles
 - `devour serve` (local stdio JSON-RPC)
 - `devour auto`
 - `devour verify smoke`
-- `devour quality ...`
+- `devour quality ...` (delegated to `desloppify`)
+- `devour review ...` (delegated to `desloppify review`)
 
 Remote server/push workflows are experimental.
 

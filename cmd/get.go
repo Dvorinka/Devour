@@ -44,7 +44,7 @@ func runGet(cmd *cobra.Command, args []string) error {
 
 	url, err := constructDocURL(language, keyword)
 	if err != nil {
-		return err
+		return fmt.Errorf("construct documentation url for %s/%s: %w", language, keyword, err)
 	}
 
 	sourceType := mapLanguageToType(language)
@@ -54,7 +54,10 @@ func runGet(cmd *cobra.Command, args []string) error {
 	fmt.Printf("URL: %s\n", url)
 	fmt.Printf("Type: %s\n\n", sourceType)
 
-	return runScrape(cmd, []string{url})
+	if err := runScrape(cmd, []string{url}); err != nil {
+		return fmt.Errorf("run scrape for get command: %w", err)
+	}
+	return nil
 }
 
 func constructDocURL(language, keyword string) (string, error) {

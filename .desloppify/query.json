@@ -1,100 +1,100 @@
 {
   "command": "status",
-  "overall_score": 38.3,
-  "objective_score": 76.5,
-  "strict_score": 38.3,
-  "verified_strict_score": 76.5,
+  "overall_score": 39.8,
+  "objective_score": 78.4,
+  "strict_score": 39.8,
+  "verified_strict_score": 78.4,
   "dimension_scores": {
     "File health": {
-      "score": 90.3,
-      "strict_score": 90.3,
-      "verified_strict_score": 90.3,
-      "checks": 115,
-      "issues": 16,
+      "score": 90.9,
+      "strict_score": 90.9,
+      "verified_strict_score": 90.9,
+      "checks": 116,
+      "issues": 15,
       "tier": 3,
       "detectors": {
         "structural": {
-          "potential": 115,
-          "pass_rate": 0.9026086956521739,
-          "issues": 16,
-          "weighted_failures": 11.199999999999998
+          "potential": 116,
+          "pass_rate": 0.9094827586206896,
+          "issues": 15,
+          "weighted_failures": 10.499999999999998
         }
       },
-      "strict": 90.3
+      "strict": 90.9
     },
     "Code quality": {
-      "score": 100.0,
-      "strict_score": 100.0,
-      "verified_strict_score": 100.0,
-      "checks": 43,
-      "issues": 0,
+      "score": 98.3,
+      "strict_score": 98.3,
+      "verified_strict_score": 98.3,
+      "checks": 42,
+      "issues": 1,
       "tier": 3,
       "detectors": {
         "flat_dirs": {
-          "potential": 43,
-          "pass_rate": 1.0,
-          "issues": 0,
-          "weighted_failures": 0.0
+          "potential": 42,
+          "pass_rate": 0.9833333333333333,
+          "issues": 1,
+          "weighted_failures": 0.7
         }
       },
-      "strict": 100.0
+      "strict": 98.3
     },
     "Duplication": {
       "score": 84.9,
       "strict_score": 84.9,
       "verified_strict_score": 84.9,
-      "checks": 1314,
-      "issues": 286,
+      "checks": 1361,
+      "issues": 296,
       "tier": 3,
       "detectors": {
         "dupes": {
-          "potential": 1092,
-          "pass_rate": 0.9986263736263736,
-          "issues": 5,
-          "weighted_failures": 1.5
+          "potential": 1105,
+          "pass_rate": 0.9989140271493212,
+          "issues": 4,
+          "weighted_failures": 1.2
         },
         "boilerplate_duplication": {
-          "potential": 222,
-          "pass_rate": 0.11396396396396734,
-          "issues": 281,
-          "weighted_failures": 196.69999999999925
+          "potential": 256,
+          "pass_rate": 0.20156250000000342,
+          "issues": 292,
+          "weighted_failures": 204.39999999999912
         }
       },
       "strict": 84.9
     },
     "Test health": {
-      "score": 33.7,
-      "strict_score": 33.7,
-      "verified_strict_score": 33.7,
-      "checks": 1585,
-      "issues": 182,
+      "score": 40.8,
+      "strict_score": 40.8,
+      "verified_strict_score": 40.8,
+      "checks": 1562,
+      "issues": 177,
       "tier": 4,
       "detectors": {
         "test_coverage": {
-          "potential": 1473,
-          "pass_rate": 0.3094217661298703,
-          "issues": 70,
-          "weighted_failures": 1017.221738490701
+          "potential": 1449,
+          "pass_rate": 0.3857561425419955,
+          "issues": 64,
+          "weighted_failures": 890.0393494566486
         },
         "subjective_review": {
-          "potential": 112,
-          "pass_rate": 0.7000000000000001,
-          "issues": 112,
-          "weighted_failures": 33.6
+          "potential": 113,
+          "pass_rate": 0.7,
+          "issues": 113,
+          "weighted_failures": 33.9
         }
       },
-      "strict": 33.7
+      "strict": 40.8
     },
     "Security": {
       "score": 100.0,
       "strict_score": 100.0,
       "verified_strict_score": 100.0,
-      "checks": 115,
+      "checks": 116,
       "issues": 0,
       "tier": 4,
       "detectors": {
         "security": {
-          "potential": 115,
+          "potential": 116,
           "pass_rate": 1.0,
           "issues": 0,
           "weighted_failures": 0.0
@@ -191,41 +191,41 @@
       "strict": 0.0
     },
     "Error Consistency": {
-      "score": 45.2,
-      "strict_score": 45.2,
-      "verified_strict_score": 45.2,
+      "score": 56.5,
+      "strict_score": 56.5,
+      "verified_strict_score": 56.5,
       "checks": 10,
-      "issues": 4,
+      "issues": 2,
       "tier": 4,
       "detectors": {
         "subjective_assessment": {
           "potential": 10,
-          "pass_rate": 0.452,
-          "issues": 4,
-          "weighted_failures": 5.48,
-          "assessment_score": 45.2,
+          "pass_rate": 0.565,
+          "issues": 2,
+          "weighted_failures": 4.35,
+          "assessment_score": 56.5,
           "placeholder": false,
           "dimension_key": "error_consistency",
           "configured_weight": 3.0,
           "components": []
         }
       },
-      "strict": 45.2
+      "strict": 56.5
     },
     "Abstraction Fit": {
-      "score": 40.7,
-      "strict_score": 40.7,
-      "verified_strict_score": 40.7,
+      "score": 45.8,
+      "strict_score": 45.8,
+      "verified_strict_score": 45.8,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "detectors": {
         "subjective_assessment": {
           "potential": 10,
-          "pass_rate": 0.407,
-          "issues": 3,
-          "weighted_failures": 5.93,
-          "assessment_score": 40.7,
+          "pass_rate": 0.458,
+          "issues": 0,
+          "weighted_failures": 5.42,
+          "assessment_score": 45.8,
           "placeholder": false,
           "dimension_key": "abstraction_fitness",
           "configured_weight": 8.0,
@@ -235,13 +235,13 @@
             "Interface Honesty"
           ],
           "component_scores": {
-            "Abstraction Leverage": 60.6,
-            "Indirection Cost": 71.4,
-            "Interface Honesty": 63.6
+            "Abstraction Leverage": 65.5,
+            "Indirection Cost": 62.1,
+            "Interface Honesty": 71.5
           }
         }
       },
-      "strict": 40.7
+      "strict": 45.8
     },
     "AI Generated Debt": {
       "score": 0.0,
@@ -332,26 +332,26 @@
       "strict": 0.0
     },
     "Cross-Module Arch": {
-      "score": 68.3,
-      "strict_score": 68.3,
-      "verified_strict_score": 68.3,
+      "score": 56.0,
+      "strict_score": 56.0,
+      "verified_strict_score": 56.0,
       "checks": 10,
-      "issues": 2,
+      "issues": 0,
       "tier": 4,
       "detectors": {
         "subjective_assessment": {
           "potential": 10,
-          "pass_rate": 0.683,
-          "issues": 2,
-          "weighted_failures": 3.17,
-          "assessment_score": 68.3,
+          "pass_rate": 0.56,
+          "issues": 0,
+          "weighted_failures": 4.4,
+          "assessment_score": 56.0,
           "placeholder": false,
           "dimension_key": "cross_module_architecture",
           "configured_weight": 1.0,
           "components": []
         }
       },
-      "strict": 68.3
+      "strict": 56.0
     },
     "Init Coupling": {
       "score": 100.0,
@@ -420,26 +420,26 @@
       "strict": 100.0
     },
     "Test Strategy": {
-      "score": 46.4,
-      "strict_score": 46.4,
-      "verified_strict_score": 46.4,
+      "score": 46.3,
+      "strict_score": 46.3,
+      "verified_strict_score": 46.3,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "detectors": {
         "subjective_assessment": {
           "potential": 10,
-          "pass_rate": 0.464,
-          "issues": 3,
-          "weighted_failures": 5.36,
-          "assessment_score": 46.4,
+          "pass_rate": 0.463,
+          "issues": 0,
+          "weighted_failures": 5.37,
+          "assessment_score": 46.3,
           "placeholder": false,
           "dimension_key": "test_strategy",
           "configured_weight": 1.0,
           "components": []
         }
       },
-      "strict": 46.4
+      "strict": 46.3
     },
     "API Coherence": {
       "score": 100.0,
@@ -530,35 +530,35 @@
       "strict": 0.0
     },
     "Design Coherence": {
-      "score": 40.9,
-      "strict_score": 40.9,
-      "verified_strict_score": 40.9,
+      "score": 49.3,
+      "strict_score": 49.3,
+      "verified_strict_score": 49.3,
       "checks": 10,
-      "issues": 4,
+      "issues": 0,
       "tier": 4,
       "detectors": {
         "subjective_assessment": {
           "potential": 10,
-          "pass_rate": 0.409,
-          "issues": 4,
-          "weighted_failures": 5.91,
-          "assessment_score": 40.9,
+          "pass_rate": 0.493,
+          "issues": 0,
+          "weighted_failures": 5.07,
+          "assessment_score": 49.3,
           "placeholder": false,
           "dimension_key": "design_coherence",
           "configured_weight": 10.0,
           "components": []
         }
       },
-      "strict": 40.9
+      "strict": 49.3
     }
   },
   "scorecard_dimensions": [
     {
       "name": "File health",
-      "score": 90.3,
-      "strict": 90.3,
-      "checks": 115,
-      "issues": 16,
+      "score": 90.9,
+      "strict": 90.9,
+      "checks": 116,
+      "issues": 15,
       "tier": 3,
       "subjective": false
     },
@@ -577,10 +577,10 @@
     },
     {
       "name": "Abstraction Fit",
-      "score": 40.7,
-      "strict": 40.7,
+      "score": 45.8,
+      "strict": 45.8,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -605,19 +605,19 @@
     },
     {
       "name": "Code quality",
-      "score": 100.0,
-      "strict": 100.0,
-      "checks": 43,
-      "issues": 0,
+      "score": 98.3,
+      "strict": 98.3,
+      "checks": 42,
+      "issues": 1,
       "tier": 3,
       "subjective": false
     },
     {
       "name": "Cross-Module Arch",
-      "score": 68.3,
-      "strict": 68.3,
+      "score": 56.0,
+      "strict": 56.0,
       "checks": 10,
-      "issues": 2,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -627,10 +627,10 @@
     },
     {
       "name": "Design Coherence",
-      "score": 40.9,
-      "strict": 40.9,
+      "score": 49.3,
+      "strict": 49.3,
       "checks": 10,
-      "issues": 4,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -642,17 +642,17 @@
       "name": "Duplication",
       "score": 84.9,
       "strict": 84.9,
-      "checks": 1314,
-      "issues": 286,
+      "checks": 1361,
+      "issues": 296,
       "tier": 3,
       "subjective": false
     },
     {
       "name": "Error Consistency",
-      "score": 45.2,
-      "strict": 45.2,
+      "score": 56.5,
+      "strict": 56.5,
       "checks": 10,
-      "issues": 4,
+      "issues": 2,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -664,17 +664,17 @@
       "name": "Security",
       "score": 100.0,
       "strict": 100.0,
-      "checks": 115,
+      "checks": 116,
       "issues": 0,
       "tier": 4,
       "subjective": false
     },
     {
       "name": "Test Strategy",
-      "score": 46.4,
-      "strict": 46.4,
+      "score": 46.3,
+      "strict": 46.3,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -684,10 +684,10 @@
     },
     {
       "name": "Test health",
-      "score": 33.7,
-      "strict": 33.7,
-      "checks": 1585,
-      "issues": 182,
+      "score": 40.8,
+      "strict": 40.8,
+      "checks": 1562,
+      "issues": 177,
       "tier": 4,
       "subjective": false
     }
@@ -708,10 +708,10 @@
     },
     {
       "name": "Abstraction Fit",
-      "score": 40.7,
-      "strict": 40.7,
+      "score": 45.8,
+      "strict": 45.8,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -736,10 +736,10 @@
     },
     {
       "name": "Cross-Module Arch",
-      "score": 68.3,
-      "strict": 68.3,
+      "score": 56.0,
+      "strict": 56.0,
       "checks": 10,
-      "issues": 2,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -749,10 +749,10 @@
     },
     {
       "name": "Design Coherence",
-      "score": 40.9,
-      "strict": 40.9,
+      "score": 49.3,
+      "strict": 49.3,
       "checks": 10,
-      "issues": 4,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -762,10 +762,10 @@
     },
     {
       "name": "Error Consistency",
-      "score": 45.2,
-      "strict": 45.2,
+      "score": 56.5,
+      "strict": 56.5,
       "checks": 10,
-      "issues": 4,
+      "issues": 2,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -775,10 +775,10 @@
     },
     {
       "name": "Test Strategy",
-      "score": 46.4,
-      "strict": 46.4,
+      "score": 46.3,
+      "strict": 46.3,
       "checks": 10,
-      "issues": 3,
+      "issues": 0,
       "tier": 4,
       "subjective": true,
       "placeholder": false,
@@ -788,57 +788,57 @@
     }
   ],
   "stats": {
-    "total": 555,
-    "open": 536,
-    "fixed": 2,
-    "auto_resolved": 17,
+    "total": 637,
+    "open": 526,
+    "fixed": 12,
+    "auto_resolved": 99,
     "wontfix": 0,
     "false_positive": 0,
     "by_tier": {
       "2": {
-        "open": 6,
+        "open": 3,
         "fixed": 0,
-        "auto_resolved": 4,
+        "auto_resolved": 7,
         "wontfix": 0,
         "false_positive": 0
       },
       "3": {
-        "open": 418,
-        "fixed": 2,
-        "auto_resolved": 12,
+        "open": 408,
+        "fixed": 12,
+        "auto_resolved": 89,
         "wontfix": 0,
         "false_positive": 0
       },
       "4": {
-        "open": 112,
+        "open": 115,
         "fixed": 0,
-        "auto_resolved": 1,
+        "auto_resolved": 3,
         "wontfix": 0,
         "false_positive": 0
       }
     }
   },
-  "scan_count": 9,
-  "last_scan": "2026-02-23T10:17:09+00:00",
+  "scan_count": 30,
+  "last_scan": "2026-02-24T11:05:35+00:00",
   "by_tier": {
     "2": {
-      "open": 6,
+      "open": 3,
       "fixed": 0,
-      "auto_resolved": 4,
+      "auto_resolved": 7,
       "wontfix": 0,
       "false_positive": 0
     },
     "3": {
-      "open": 418,
-      "fixed": 2,
-      "auto_resolved": 12,
+      "open": 408,
+      "fixed": 12,
+      "auto_resolved": 89,
       "wontfix": 0,
       "false_positive": 0
     },
     "4": {
-      "open": 112,
+      "open": 115,
       "fixed": 0,
-      "auto_resolved": 1,
+      "auto_resolved": 3,
       "wontfix": 0,
       "false_positive": 0
     }
@@ -846,104 +846,104 @@
   "ignores": [],
   "suppression": {
     "last_ignored": 0,
-    "last_raw_findings": 520,
+    "last_raw_findings": 524,
     "last_suppressed_pct": 0.0,
     "last_ignore_patterns": 0,
     "recent_scans": 5,
     "recent_ignored": 0,
-    "recent_raw_findings": 2592,
+    "recent_raw_findings": 1577,
     "recent_suppressed_pct": 0.0
   },
   "potentials": {
     "go": {
-      "structural": 115,
-      "flat_dirs": 43,
-      "signature": 13,
-      "test_coverage": 1473,
-      "security": 115,
-      "subjective_review": 112,
-      "boilerplate_duplication": 222,
-      "dupes": 1092,
+      "structural": 116,
+      "flat_dirs": 42,
+      "signature": 12,
+      "test_coverage": 1449,
+      "security": 116,
+      "subjective_review": 113,
+      "boilerplate_duplication": 256,
+      "dupes": 1105,
       "stale_wontfix": 0
     }
   },
   "codebase_metrics": {
     "go": {
-      "total_files": 143,
-      "total_loc": 33363,
-      "total_directories": 43
+      "total_files": 153,
+      "total_loc": 32573,
+      "total_directories": 42
     }
   },
   "score_breakdown": {
-    "overall_score": 38.3,
+    "overall_score": 39.8,
     "mechanical_fraction": 0.4,
     "subjective_fraction": 0.6,
-    "mechanical_avg": 76.50888324873095,
-    "subjective_avg": 12.885365853658538,
+    "mechanical_avg": 78.42708860759494,
+    "subjective_avg": 14.074796747967477,
     "entries": [
       {
         "name": "File health",
         "pool": "mechanical",
-        "score": 90.3,
-        "checks": 115.0,
-        "sample_factor": 0.575,
+        "score": 90.9,
+        "checks": 116.0,
+        "sample_factor": 0.58,
         "configured_weight": 2.0,
-        "effective_weight": 1.15,
-        "pool_share": 0.2918781725888324,
-        "overall_per_point": 0.11675126903553297,
-        "overall_contribution": 10.542639593908627,
-        "overall_drag": 1.1324873096446701
+        "effective_weight": 1.16,
+        "pool_share": 0.2936708860759493,
+        "overall_per_point": 0.11746835443037973,
+        "overall_contribution": 10.677873417721518,
+        "overall_drag": 1.068962025316455
       },
       {
         "name": "Code quality",
         "pool": "mechanical",
-        "score": 100.0,
-        "checks": 43.0,
-        "sample_factor": 0.215,
+        "score": 98.3,
+        "checks": 42.0,
+        "sample_factor": 0.21,
         "configured_weight": 1.0,
-        "effective_weight": 0.215,
-        "pool_share": 0.05456852791878172,
-        "overall_per_point": 0.02182741116751269,
-        "overall_contribution": 2.182741116751269,
-        "overall_drag": 0.0
+        "effective_weight": 0.21,
+        "pool_share": 0.053164556962025315,
+        "overall_per_point": 0.021265822784810127,
+        "overall_contribution": 2.0904303797468353,
+        "overall_drag": 0.036151898734177276
       },
       {
         "name": "Duplication",
         "pool": "mechanical",
         "score": 84.9,
-        "checks": 1314.0,
+        "checks": 1361.0,
         "sample_factor": 1.0,
         "configured_weight": 1.0,
         "effective_weight": 1.0,
-        "pool_share": 0.25380710659898476,
-        "overall_per_point": 0.10152284263959391,
-        "overall_contribution": 8.619289340101524,
-        "overall_drag": 1.5329949238578675
+        "pool_share": 0.2531645569620253,
+        "overall_per_point": 0.10126582278481011,
+        "overall_contribution": 8.59746835443038,
+        "overall_drag": 1.5291139240506322
       },
       {
         "name": "Test health",
         "pool": "mechanical",
-        "score": 33.7,
-        "checks": 1585.0,
+        "score": 40.8,
+        "checks": 1562.0,
         "sample_factor": 1.0,
         "configured_weight": 1.0,
         "effective_weight": 1.0,
-        "pool_share": 0.25380710659898476,
-        "overall_per_point": 0.10152284263959391,
-        "overall_contribution": 3.421319796954315,
-        "overall_drag": 6.730964467005076
+        "pool_share": 0.2531645569620253,
+        "overall_per_point": 0.10126582278481011,
+        "overall_contribution": 4.131645569620252,
+        "overall_drag": 5.994936708860759
       },
       {
         "name": "Security",
         "pool": "mechanical",
         "score": 100.0,
-        "checks": 115.0,
-        "sample_factor": 0.575,
+        "checks": 116.0,
+        "sample_factor": 0.58,
         "configured_weight": 1.0,
-        "effective_weight": 0.575,
-        "pool_share": 0.1459390862944162,
-        "overall_per_point": 0.058375634517766485,
-        "overall_contribution": 5.837563451776648,
+        "effective_weight": 0.58,
+        "pool_share": 0.14683544303797466,
+        "overall_per_point": 0.058734177215189864,
+        "overall_contribution": 5.873417721518987,
         "overall_drag": 0.0
       },
       {
@@ -1001,28 +1001,28 @@
       {
         "name": "Error Consistency",
         "pool": "subjective",
-        "score": 45.2,
+        "score": 56.5,
         "checks": 0.0,
         "sample_factor": 1.0,
         "configured_weight": 3.0,
         "effective_weight": 3.0,
         "pool_share": 0.024390243902439025,
         "overall_per_point": 0.014634146341463414,
-        "overall_contribution": 0.6614634146341464,
-        "overall_drag": 0.8019512195121951
+        "overall_contribution": 0.8268292682926829,
+        "overall_drag": 0.6365853658536585
       },
       {
         "name": "Abstraction Fit",
         "pool": "subjective",
-        "score": 40.7,
+        "score": 45.8,
         "checks": 0.0,
         "sample_factor": 1.0,
         "configured_weight": 8.0,
         "effective_weight": 8.0,
         "pool_share": 0.06504065040650407,
         "overall_per_point": 0.03902439024390244,
-        "overall_contribution": 1.5882926829268293,
-        "overall_drag": 2.3141463414634145
+        "overall_contribution": 1.7873170731707315,
+        "overall_drag": 2.1151219512195123
       },
       {
         "name": "AI Generated Debt",
@@ -1079,15 +1079,15 @@
       {
         "name": "Cross-Module Arch",
         "pool": "subjective",
-        "score": 68.3,
+        "score": 56.0,
         "checks": 0.0,
         "sample_factor": 1.0,
         "configured_weight": 1.0,
         "effective_weight": 1.0,
         "pool_share": 0.008130081300813009,
         "overall_per_point": 0.004878048780487805,
-        "overall_contribution": 0.33317073170731704,
-        "overall_drag": 0.15463414634146344
+        "overall_contribution": 0.2731707317073171,
+        "overall_drag": 0.2146341463414634
       },
       {
         "name": "Init Coupling",
@@ -1131,15 +1131,15 @@
       {
         "name": "Test Strategy",
         "pool": "subjective",
-        "score": 46.4,
+        "score": 46.3,
         "checks": 0.0,
         "sample_factor": 1.0,
         "configured_weight": 1.0,
         "effective_weight": 1.0,
         "pool_share": 0.008130081300813009,
         "overall_per_point": 0.004878048780487805,
-        "overall_contribution": 0.22634146341463415,
-        "overall_drag": 0.26146341463414635
+        "overall_contribution": 0.22585365853658534,
+        "overall_drag": 0.26195121951219513
       },
       {
         "name": "API Coherence",
@@ -1196,22 +1196,22 @@
       {
         "name": "Design Coherence",
         "pool": "subjective",
-        "score": 40.9,
+        "score": 49.3,
         "checks": 0.0,
         "sample_factor": 1.0,
         "configured_weight": 10.0,
         "effective_weight": 10.0,
         "pool_share": 0.08130081300813008,
         "overall_per_point": 0.048780487804878044,
-        "overall_contribution": 1.995121951219512,
-        "overall_drag": 2.8829268292682926
+        "overall_contribution": 2.4048780487804873,
+        "overall_drag": 2.473170731707317
       }
     ]
   },
   "next_command": "desloppify issues",
   "narrative": {
     "phase": "stagnation",
-    "headline": "Score plateaued at 38.3 for 5 scans. Naming Quality (0.0%) is where the breakthrough is. (16 review findings \u2014 run `desloppify issues`)",
+    "headline": "Score plateaued at 39.8 for 5 scans. Naming Quality (0.0%) is where the breakthrough is. (2 review findings \u2014 run `desloppify issues`)",
     "dimensions": {
       "lowest_dimensions": [
         {
@@ -1242,8 +1242,13 @@
       "biggest_gap_dimensions": [],
       "stagnant_dimensions": [
         {
+          "name": "File health",
+          "strict": 90.9,
+          "stuck_scans": 5
+        },
+        {
           "name": "Code quality",
-          "strict": 100.0,
+          "strict": 98.3,
           "stuck_scans": 5
         },
         {
@@ -1253,7 +1258,7 @@
         },
         {
           "name": "Test health",
-          "strict": 33.7,
+          "strict": 40.8,
           "stuck_scans": 5
         },
         {
@@ -1282,13 +1287,8 @@
           "stuck_scans": 5
         },
         {
-          "name": "Error Consistency",
-          "strict": 45.2,
-          "stuck_scans": 5
-        },
-        {
           "name": "Abstraction Fit",
-          "strict": 40.7,
+          "strict": 45.8,
           "stuck_scans": 5
         },
         {
@@ -1313,7 +1313,7 @@
         },
         {
           "name": "Cross-Module Arch",
-          "strict": 68.3,
+          "strict": 56.0,
           "stuck_scans": 5
         },
         {
@@ -1333,7 +1333,7 @@
         },
         {
           "name": "Test Strategy",
-          "strict": 46.4,
+          "strict": 46.3,
           "stuck_scans": 5
         },
         {
@@ -1358,7 +1358,7 @@
         },
         {
           "name": "Design Coherence",
-          "strict": 40.9,
+          "strict": 49.3,
           "stuck_scans": 5
         }
       ]
@@ -1367,8 +1367,8 @@
       {
         "type": "issue_queue",
         "detector": "review",
-        "count": 16,
-        "description": "16 review findings need investigation \u2014 run `desloppify issues` to see the work queue",
+        "count": 2,
+        "description": "2 review findings need investigation \u2014 run `desloppify issues` to see the work queue",
         "command": "desloppify issues",
         "impact": 0.0,
         "dimension": "Unknown",
@@ -1376,81 +1376,112 @@
         "lane": "refactor_0"
       },
       {
-        "type": "refactor",
-        "detector": "structural",
-        "count": 20,
-        "description": "20 structural findings \u2014 decompose large files \u2014 extract logic into focused modules",
-        "command": "desloppify show structural --status open",
+        "type": "reorganize",
+        "detector": "flat_dirs",
+        "count": 1,
+        "description": "1 flat_dirs findings \u2014 create subdirectories and use `desloppify move`",
+        "command": "desloppify show flat_dirs --status open",
         "impact": 0.0,
-        "dimension": "File health",
+        "dimension": "Code quality",
         "priority": 2,
-        "lane": "refactor_1"
+        "lane": "restructure"
       },
       {
         "type": "refactor",
-        "detector": "dupes",
-        "count": 5,
-        "description": "5 dupes findings \u2014 extract shared utility or consolidate duplicates",
-        "command": "desloppify show dupes --status open",
+        "detector": "structural",
+        "count": 18,
+        "description": "18 structural findings \u2014 decompose large files \u2014 extract logic into focused modules",
+        "command": "desloppify show structural --status open",
         "impact": 0.0,
-        "dimension": "Duplication",
+        "dimension": "File health",
         "priority": 3,
         "lane": "refactor_1"
       },
       {
         "type": "refactor",
+        "detector": "dupes",
+        "count": 4,
+        "description": "4 dupes findings \u2014 extract shared utility or consolidate duplicates",
+        "command": "desloppify show dupes --status open",
+        "impact": 0.0,
+        "dimension": "Duplication",
+        "priority": 4,
+        "lane": "refactor_1"
+      },
+      {
+        "type": "refactor",
         "detector": "test_coverage",
-        "count": 70,
-        "description": "70 test_coverage findings \u2014 add tests for untested production modules \u2014 prioritize by import count",
+        "count": 64,
+        "description": "64 test_coverage findings \u2014 add tests for untested production modules \u2014 prioritize by import count",
         "command": "desloppify show test_coverage --status open",
         "impact": 0.0,
         "dimension": "Test health",
-        "priority": 4,
+        "priority": 5,
         "lane": "test_coverage"
       },
       {
         "type": "refactor",
         "detector": "signature",
-        "count": 13,
-        "description": "13 signature findings \u2014 consolidate inconsistent function signatures",
+        "count": 12,
+        "description": "12 signature findings \u2014 consolidate inconsistent function signatures",
         "command": "desloppify show signature --status open",
         "impact": 0.0,
         "dimension": "Unknown",
-        "priority": 5,
+        "priority": 6,
         "lane": "refactor_1"
       },
       {
         "type": "refactor",
         "detector": "boilerplate_duplication",
-        "count": 300,
-        "description": "300 boilerplate_duplication findings \u2014 extract shared boilerplate into reusable helpers or base classes",
+        "count": 310,
+        "description": "310 boilerplate_duplication findings \u2014 extract shared boilerplate into reusable helpers or base classes",
         "command": "desloppify show boilerplate_duplication --status open",
         "impact": 0.0,
         "dimension": "Duplication",
-        "priority": 6,
+        "priority": 7,
         "lane": "refactor_1"
       },
       {
         "type": "manual_fix",
+        "detector": "stale_exclude",
+        "count": 2,
+        "description": "2 stale_exclude findings \u2014 remove stale exclusion or verify it's still needed",
+        "command": "desloppify show stale_exclude --status open",
+        "impact": 0.0,
+        "dimension": "Code quality",
+        "priority": 8,
+        "lane": "refactor_2"
+      },
+      {
+        "type": "manual_fix",
         "detector": "subjective_review",
-        "count": 112,
-        "description": "112 files need design review \u2014 run design review with dimension templates",
+        "count": 113,
+        "description": "113 files need design review \u2014 run design review with dimension templates",
         "command": "desloppify fix review",
         "impact": 0.0,
         "dimension": "Test health",
-        "priority": 7,
+        "priority": 9,
         "lane": "refactor_1"
       }
     ],
     "strategy": {
       "fixer_leverage": {
         "auto_fixable_count": 0,
-        "total_count": 568,
+        "total_count": 530,
         "coverage": 0.0,
         "impact_ratio": 0.0,
         "recommendation": "none"
       },
       "lanes": {
+        "restructure": {
+          "actions": [
+            2
+          ],
+          "file_count": 1,
+          "total_impact": 0.0,
+          "automation": "manual",
+          "run_first": false
+        },
         "refactor_0": {
           "actions": [
             1
@@ -1462,36 +1493,45 @@
         },
         "refactor_1": {
           "actions": [
-            2,
             3,
-            5,
+            4,
             6,
-            7
+            7,
+            9
           ],
-          "file_count": 233,
+          "file_count": 248,
+          "total_impact": 0.0,
+          "automation": "manual",
+          "run_first": false
+        },
+        "refactor_2": {
+          "actions": [
+            8
+          ],
+          "file_count": 2,
           "total_impact": 0.0,
           "automation": "manual",
           "run_first": false
         },
         "test_coverage": {
           "actions": [
-            4
+            5
           ],
-          "file_count": 70,
+          "file_count": 64,
           "total_impact": 0.0,
           "automation": "manual",
           "run_first": false
         }
       },
       "can_parallelize": true,
-      "hint": "3 independent workstreams, safe to parallelize. Rescan after each phase to verify. Review: 16 finding(s) \u2014 `desloppify issues`."
+      "hint": "5 independent workstreams, safe to parallelize. Rescan after each phase to verify. Review: 2 finding(s) \u2014 `desloppify issues`."
     },
     "tools": {
       "fixers": [],
       "move": {
         "available": true,
-        "relevant": false,
-        "reason": null,
+        "relevant": true,
+        "reason": "1 flat directories",
         "usage": "desloppify move <source> <dest> [--dry-run]"
       },
       "plan": {
@@ -1500,9 +1540,9 @@
       },
       "badge": {
         "generated": true,
-        "in_readme": false,
+        "in_readme": true,
         "path": "scorecard.png",
-        "recommendation": "Add to README: <img src=\"scorecard.png\" width=\"100%\">"
+        "recommendation": null
       }
     },
     "debt": {
@@ -1515,9 +1555,9 @@
     "milestone": null,
     "primary_action": {
       "command": "desloppify issues",
-      "description": "16 review findings need investigation \u2014 run `desloppify issues` to see the work queue"
+      "description": "2 review findings need investigation \u2014 run `desloppify issues` to see the work queue"
     },
-    "why_now": "3 independent workstreams, safe to parallelize. Rescan after each phase to verify. Review: 16 finding(s) \u2014 `desloppify issues`.",
+    "why_now": "5 independent workstreams, safe to parallelize. Rescan after each phase to verify. Review: 2 finding(s) \u2014 `desloppify issues`.",
     "verification_step": {
       "command": "desloppify scan",
       "reason": "revalidate after changes"
@@ -1525,15 +1565,15 @@
     "risk_flags": [],
     "strict_target": {
       "target": 95.0,
-      "current": 38.3,
-      "gap": 56.7,
+      "current": 39.8,
+      "gap": 55.2,
       "state": "below",
       "warning": null
     },
     "reminders": [],
     "reminder_history": {
       "zone_classification": 3,
-      "report_scores": 8,
+      "report_scores": 22,
       "review_not_run": 2,
       "badge_recommendation": 1,
       "feedback_nudge": 3,
@@ -1547,7 +1587,12 @@
     "holistic_max_age_days": 30,
     "generate_scorecard": true,
     "badge_path": "scorecard.png",
-    "exclude": [],
+    "exclude": [
+      ".venv",
+      "devour_data",
+      "cmd/devour_data",
+      "desloppify"
+    ],
     "ignore": [],
     "ignore_metadata": {},
     "zone_overrides": {},

@@ -5,6 +5,11 @@
 <h1 align="center">Devour</h1>
 <p align="center">Feed your AI real docs so it stops repeating the same mistakes.</p>
 
+Code quality and review workflows are powered by [`peteromallet/desloppify`](https://github.com/peteromallet/desloppify), integrated behind Devour commands.
+
+## Code Health Scorecard
+<img src="scorecard.png" width="100%">
+
 ## Why Devour exists
 I built Devour because AI tools kept drifting away from official docs, then repeating wrong patterns in later prompts.
 
@@ -81,7 +86,60 @@ go build -o devour ./cmd/devour
 | `devour serve` | Start local stdio JSON-RPC server |
 | `devour auto "<intent>"` | Auto-route intent to command |
 | `devour verify smoke` | Live smoke verification report |
-| `devour quality ...` | Code quality scan/triage/fixes |
+| `devour quality ...` | Thin passthrough to `desloppify` |
+| `devour review ...` | Holistic subjective review workflow via `desloppify review` |
+| `devour scorecard` | Generate `desloppify` badge output via scan |
+
+## Quality Prerequisite
+Install `desloppify` before running `devour quality` / `devour review` / `devour scorecard`:
+
+```bash
+pip install --upgrade "desloppify[full]"
+```
+
+### AI Setup Prompt (Copy/Paste)
+
+```text
+Install or update desloppify, then scan this codebase for code quality issues
+(dead code, duplication, complexity, smells). It tracks findings persistently
+across sessions and reports a health score.
+
+Requires Python 3.11+. Install from PyPI:
+pip install --upgrade desloppify
+# Recommended for deepest coverage (tree-sitter + Python security adapter):
+pip install --upgrade "desloppify[full]"
+desloppify update-skill codex    # pick yours: claude, cursor, codex, copilot, windsurf, gemini
+
+Use Devour wrappers (delegates to desloppify):
+devour quality scan --path .
+devour quality status
+devour quality next
+
+Direct equivalent commands:
+desloppify scan --path .
+desloppify status
+desloppify next
+
+--path is the directory to scan (use "." for the whole project, or "src/" etc).
+Language is auto-detected. To override: desloppify --lang python scan --path .
+(note: --lang goes BEFORE the subcommand)
+
+Fix what it finds, then:
+desloppify resolve fixed <id> --note "what changed" --attest "I have actually [DESCRIBE THE CONCRETE CHANGE YOU MADE] and I am not gaming the score by resolving without fixing."
+
+For false positives:
+desloppify resolve wontfix <id> --note "reason" --attest "I have actually verified this is intentional/false-positive and I am not gaming the score by resolving without fixing."
+
+If subjective scores feel stale or inflated:
+desloppify scan --path . --reset-subjective
+
+Because state persists, run regularly (for example before each push).
+If anything seems wrong/confusing in desloppify itself, capture a repro and ask
+whether to log an upstream issue.
+
+If you need to debug desloppify internals:
+git clone https://github.com/peteromallet/desloppify.git /tmp/desloppify
+```
 
 ## Supported `get` / `ask` languages and frameworks
 - Go (`go`, `golang`)

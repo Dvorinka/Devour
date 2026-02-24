@@ -2,9 +2,11 @@
 package ai
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"strings"
@@ -77,6 +79,8 @@ func (e *APIError) Error() string {
 	return e.Message
 }
 
+const maxHTTPErrorBodyBytes = 2048
+
 // Embed generates embeddings for texts.
 func (c *OpenAIClient) Embed(ctx context.Context, texts []string) ([][]float32, error) {
 	if c.config.APIKey == "" {
@@ -144,6 +148,10 @@ func (c *OpenAIClient) embedBatch(ctx context.Context, model string, texts []str
 		return nil, fmt.Errorf("request failed: %w", err)
 	}
 	defer resp.Body.Close()
+
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
+		return nil, formatHTTPStatusError("embeddings", resp)
+	}
 
 	var embeddingResp EmbeddingResponse
 	if err := json.NewDecoder(resp.Body).Decode(&embeddingResp); err != nil {
@@ -252,6 +260,10 @@ func (c *OpenAIClient) QueryWithContext(ctx context.Context, query string, conte
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
+		return "", formatHTTPStatusError("chat/completions", resp)
+	}
+
 	var chatResp ChatResponse
 	if err := json.NewDecoder(resp.Body).Decode(&chatResp); err != nil {
 		return "", fmt.Errorf("failed to decode response: %w", err)
@@ -295,4 +307,35 @@ func (c *MockClient) Embed(ctx context.Context, texts []string) ([][]float32, er
 // QueryWithContext returns a mock response.
 func (c *MockClient) QueryWithContext(ctx context.Context, query string, context []string) (string, error) {
 	return "This is a mock response.", nil
+}
+
+func formatHTTPStatusError(endpoint string, resp *http.Response) error {
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxHTTPErrorBodyBytes))
+	if err != nil {
+		return fmt.Errorf("openai %s returned status %d (%s) and body read failed: %w", endpoint, resp.StatusCode, http.StatusText(resp.StatusCode), err)
+	}
+
+	return fmt.Errorf(
+		"openai %s returned status %d (%s): %s",
+		endpoint,
+		resp.StatusCode,
+		http.StatusText(resp.StatusCode),
+		extractHTTPErrorMessage(body),
+	)
+}
+
+func extractHTTPErrorMessage(body []byte) string {
+	trimmed := bytes.TrimSpace(body)
+	if len(trimmed) == 0 {
+		return "<empty body>"
+	}
+
+	var payload struct {
+		Error *APIError `json:"error"`
+	}
+	if err := json.Unmarshal(trimmed, &payload); err == nil && payload.Error != nil && strings.TrimSpace(payload.Error.Message) != "" {
+		return strings.TrimSpace(payload.Error.Message)
+	}
+
+	return string(trimmed)
 }

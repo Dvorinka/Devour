@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -81,7 +82,7 @@ func (s *LocalSearchScraper) Scrape(ctx context.Context, source *Source) ([]*Doc
 
 	docs := make([]*Document, 0, limit)
 	seen := make(map[string]bool)
-	var scrapeErrors []string
+	var scrapeErrors []error
 
 	for i, result := range results {
 		if ctx.Err() != nil {
@@ -109,7 +110,7 @@ func (s *LocalSearchScraper) Scrape(ctx context.Context, source *Source) ([]*Doc
 		})
 		if err != nil {
 			if len(scrapeErrors) < 20 {
-				scrapeErrors = append(scrapeErrors, fmt.Sprintf("%s: %v", resultURL, err))
+				scrapeErrors = append(scrapeErrors, fmt.Errorf("%s: %w", resultURL, err))
 			}
 			continue
 		}
@@ -140,7 +141,7 @@ func (s *LocalSearchScraper) Scrape(ctx context.Context, source *Source) ([]*Doc
 
 	if len(docs) == 0 {
 		if len(scrapeErrors) > 0 {
-			return nil, fmt.Errorf("local search returned results but page scraping failed: %s", strings.Join(scrapeErrors, "; "))
+			return nil, fmt.Errorf("local search returned results but page scraping failed: %w", errors.Join(scrapeErrors...))
 		}
 		return nil, fmt.Errorf("local search yielded no usable results for query %q", query)
 	}

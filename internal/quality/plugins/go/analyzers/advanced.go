@@ -239,7 +239,7 @@ func (d *SingleUseDetector) getFuncLOC(file string, startLine int) (int, error) 
 	fset := token.NewFileSet()
 	node, err := parser.ParseFile(fset, file, nil, 0)
 	if err != nil {
-		return 0, err
+		return 0, fmt.Errorf("parse %s for function loc lookup: %w", file, err)
 	}
 
 	loc := 0
